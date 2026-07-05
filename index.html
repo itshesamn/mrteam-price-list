@@ -11,7 +11,6 @@
             --neon-blue: #00f3ff;
             --neon-purple: #c300ff;
             --neon-pink: #ff00aa;
-            --neon-green: #00ff9d;
         }
         
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -21,213 +20,83 @@
             background: linear-gradient(135deg, #0a0a1f 0%, #1a0033 100%);
             color: #e0e0ff;
             min-height: 100vh;
-            overflow-x: hidden;
         }
         
-        .background {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(circle at 25% 30%, rgba(0,243,255,0.08) 0%, transparent 60%),
-                        radial-gradient(circle at 75% 70%, rgba(195,0,255,0.08) 0%, transparent 60%);
-            z-index: -1;
-            animation: bgMove 30s infinite linear;
-        }
-        
-        @keyframes bgMove { 0%{transform:translate(0,0);} 50%{transform:translate(8px,8px);} 100%{transform:translate(0,0);} }
-        
-        .container { max-width: 1200px; margin: 0 auto; padding: 30px 20px; }
-        
-        header {
-            text-align: center;
-            margin-bottom: 50px;
-        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
         
         .logo {
             font-size: 3.8rem;
             font-weight: 700;
+            text-align: center;
             background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple), var(--neon-pink));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             text-shadow: 0 0 40px rgba(0,243,255,0.6);
-            animation: glow 3s ease-in-out infinite alternate;
-        }
-        
-        @keyframes glow {
-            from { text-shadow: 0 0 25px var(--neon-blue); }
-            to { text-shadow: 0 0 55px var(--neon-purple), 0 0 75px var(--neon-pink); }
         }
         
         .subtitle {
-            font-size: 1.35rem;
+            text-align: center;
+            font-size: 1.4rem;
             color: #b0b0ff;
-            margin-top: 10px;
-            letter-spacing: 3px;
+            margin: 15px 0 50px;
+            letter-spacing: 2px;
         }
         
         .table-container {
             background: rgba(15,15,40,0.95);
             border-radius: 20px;
             overflow: hidden;
-            box-shadow: 0 0 60px rgba(0,243,255,0.4),
-                        0 0 100px rgba(195,0,255,0.25);
+            box-shadow: 0 0 60px rgba(0,243,255,0.4);
             border: 2px solid var(--neon-blue);
         }
         
         table { width: 100%; border-collapse: collapse; }
-        
-        th {
-            background: linear-gradient(90deg, #6b00b3, var(--neon-blue));
-            padding: 18px 15px;
-            font-size: 1.15rem;
-            text-align: right;
+        th { 
+            background: linear-gradient(90deg, var(--neon-purple), var(--neon-blue)); 
+            padding: 22px 15px; 
+            font-size: 1.25rem; 
             color: white;
         }
-        
-        td {
-            padding: 16px 15px;
-            font-size: 1.05rem;
-            border-bottom: 1px solid rgba(255,255,255,0.08);
-            vertical-align: top;
+        td { 
+            padding: 18px 20px; 
+            font-size: 1.1rem; 
+            border-bottom: 1px solid rgba(255,255,255,0.1);
         }
-        
-        tr:hover {
-            background: rgba(195, 0, 255, 0.12);
-            transition: all 0.3s ease;
-        }
-        
-        .service {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        
-        .icon { font-size: 1.8rem; min-width: 35px; }
-        
-        .price {
-            color: var(--neon-pink);
-            font-weight: 700;
-            font-size: 1.2rem;
-            text-shadow: 0 0 12px var(--neon-pink);
-        }
-        
-        .desc {
-            font-size: 0.95rem;
-            color: #aaa;
-            margin-top: 4px;
-        }
-        
-        .neon-button {
-            display: block;
-            margin: 50px auto;
-            padding: 16px 45px;
-            background: transparent;
-            border: 2px solid var(--neon-blue);
-            color: var(--neon-blue);
-            font-size: 1.25rem;
-            border-radius: 50px;
-            text-decoration: none;
-            box-shadow: 0 0 30px var(--neon-blue);
-            transition: all 0.4s;
-            width: fit-content;
-        }
-        
-        .neon-button:hover {
-            background: var(--neon-blue);
-            color: #111;
-            box-shadow: 0 0 50px var(--neon-blue);
-            transform: translateY(-4px);
-        }
-        
-        footer { text-align: center; margin-top: 70px; color: #666; font-size: 1rem; }
+        tr:hover { background: rgba(255,0,170,0.15); transition: 0.3s; }
+        .price { color: var(--neon-pink); font-weight: 700; font-size: 1.3rem; }
+        .service { display: flex; align-items: center; gap: 15px; }
     </style>
 </head>
 <body>
-    <div class="background"></div>
     <div class="container">
-        <header>
-            <div class="logo">MR<span style="color:#ff00aa;">TEAM</span></div>
-            <p class="subtitle">تعمیرات تخصصی نرم‌افزاری • حرفه‌ای • سریع • تضمینی</p>
-        </header>
+        <h1 class="logo">MRTEAM</h1>
+        <p class="subtitle">لیست قیمت تعمیرات نرم‌افزاری حرفه‌ای • تضمینی</p>
         
         <div class="table-container">
             <table>
-                <thead>
-                    <tr>
-                        <th>خدمت تعمیراتی</th>
-                        <th>توضیح مختصر</th>
-                        <th>قیمت (تومان)</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td class="service"><span class="icon">💻</span> نصب و تعویض ویندوز (۱۰/۱۱)</td>
-                        <td class="desc">نصب تمیز + درایور + فعال‌سازی</td>
-                        <td class="price">null</td>
-                    </tr>
-                    <tr>
-                        <td class="service"><span class="icon">🔧</span> نصب و بروزرسانی درایورها</td>
-                        <td class="desc">همه سخت‌افزارها (گرافیک، مادربرد، پرینتر و ...)</td>
-                        <td class="price">null</td>
-                    </tr>
-                    <tr>
-                        <td class="service"><span class="icon">🛡️</span> نصب آنتی‌ویروس + اسکن کامل</td>
-                        <td class="desc">حذف ویروس و بدافزار + بهینه‌سازی امنیتی</td>
-                        <td class="price">null</td>
-                    </tr>
-                    <tr>
-                        <td class="service"><span class="icon">📦</span> بازیابی اطلاعات و فایل‌ها</td>
-                        <td class="desc">از هارد، فلش و SSD آسیب‌دیده</td>
-                        <td class="price">null</td>
-                    </tr>
-                    <tr>
-                        <td class="service"><span class="icon">⚙️</span> رفع مشکل بوت و Startup Repair</td>
-                        <td class="desc">صفحه آبی، ریستارت مکرر، بوت نشدن</td>
-                        <td class="price">null</td>
-                    </tr>
-                    <tr>
-                        <td class="service"><span class="icon">🐞</span> پاک‌سازی ویروس و بدافزار</td>
-                        <td class="desc">حذف کامل تروجان، ransomware و spyware</td>
-                        <td class="price">null</td>
-                    </tr>
-                    <tr>
-                        <td class="service"><span class="icon">⚡</span> بهینه‌سازی سرعت و عملکرد</td>
-                        <td class="desc">حذف فایل‌های اضافی + Defrag + تنظیمات رجیستری</td>
-                        <td class="price">null</td>
-                    </tr>
-                    <tr>
-                        <td class="service"><span class="icon">🔄</span> رفع خطای آپدیت ویندوز</td>
-                        <td class="desc">آپدیت‌های گیر کرده یا شکست‌خورده</td>
-                        <td class="price">null</td>
-                    </tr>
-                    <tr>
-                        <td class="service"><span class="icon">🖥️</span> نصب و تنظیم نرم‌افزارهای تخصصی</td>
-                        <td class="desc">آفیس، ادوبی، اتوکد و برنامه‌های دلخواه</td>
-                        <td class="price">null</td>
-                    </tr>
-                    <tr>
-                        <td class="service"><span class="icon">📡</span> تنظیم شبکه و اینترنت</td>
-                        <td class="desc">WiFi، DNS، اشتراک‌گذاری و پرینتر شبکه</td>
-                        <td class="price">null</td>
-                    </tr>
-                    <tr>
-                        <td class="service"><span class="icon">🧹</span> پاک‌سازی رجیستری و junk files</td>
-                        <td class="desc">حذف فایل‌های موقت و رفع خطاهای سیستمی</td>
-                        <td class="price">null</td>
-                    </tr>
-                    <tr>
-                        <td class="service"><span class="icon">🔐</span> بازیابی اکانت و رمز عبور</td>
-                        <td class="desc">ویندوز، ایمیل و نرم‌افزارها</td>
-                        <td class="price">null</td>
-                    </tr>
-                </tbody>
+                <tr>
+                    <th>خدمت تعمیراتی</th>
+                    <th>قیمت (تومان)</th>
+                </tr>
+                <tr><td class="service">💻 نصب و تعویض ویندوز (۱۰/۱۱)</td><td class="price">null</td></tr>
+                <tr><td class="service">🛡️ پاک‌سازی کامل ویروس و بدافزار</td><td class="price">null</td></tr>
+                <tr><td class="service">📦 بازیابی اطلاعات و فایل‌های حذف‌شده</td><td class="price">null</td></tr>
+                <tr><td class="service">⚙️ رفع مشکل بوت، صفحه آبی و Startup</td><td class="price">null</td></tr>
+                <tr><td class="service">🔧 نصب و بروزرسانی درایورها</td><td class="price">null</td></tr>
+                <tr><td class="service">⚡ بهینه‌سازی سرعت سیستم (Speed Up)</td><td class="price">null</td></tr>
+                <tr><td class="service">🔄 رفع خطای آپدیت ویندوز</td><td class="price">null</td></tr>
+                <tr><td class="service">🧹 پاک‌سازی رجیستری و فایل‌های Junk</td><td class="price">null</td></tr>
+                <tr><td class="service">📡 تنظیم شبکه، وای‌فای و اینترنت</td><td class="price">null</td></tr>
+                <tr><td class="service">🖥️ نصب نرم‌افزارهای تخصصی (آفیس، ادوبی و ...)</td><td class="price">null</td></tr>
+                <tr><td class="service">🔐 بازیابی اکانت و رمز عبور ویندوز</td><td class="price">null</td></tr>
+                <tr><td class="service">📀 نصب و فعال‌سازی آنتی‌ویروس</td><td class="price">null</td></tr>
+                <tr><td class="service">🛠️ رفع ارورهای رایج ویندوز (DLL و ...)</td><td class="price">null</td></tr>
+                <tr><td class="service">📂 تعمیر فایل سیستم و دیسک</td><td class="price">null</td></tr>
+                <tr><td class="service">🔋 مدیریت و بهینه‌سازی باتری لپ‌تاپ</td><td class="price">null</td></tr>
             </table>
         </div>
         
-        <a href="#" class="neon-button">تماس فوری برای تشخیص رایگان مشکل</a>
-        
-        <footer>
-            © ۱۴۰۵ MRteam — لیست قیمت به زودی نهایی می‌شود • خدمات در محل و آنلاین
-        </footer>
+        <p style="text-align:center; margin-top:50px; color:#888;">برای قیمت دقیق و مشاوره رایگان تماس بگیرید</p>
     </div>
 </body>
 </html>
